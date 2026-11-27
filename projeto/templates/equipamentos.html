@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Equipamentos — EquipTrack{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Inventário</p><h1>Equipamentos</h1></div></header>
+
+<section class="panel">
+    <div class="panel-header"><h2>Cadastrar equipamento</h2></div>
+    <form method="post" class="form-grid">
+        <div><label for="nome">Nome/modelo</label><input id="nome" name="nome" required></div>
+        <div><label for="categoria">Categoria</label><input id="categoria" name="categoria" required></div>
+        <div><label for="patrimonio">Código de patrimônio</label><input id="patrimonio" name="patrimonio" required></div>
+        <div class="form-action"><button class="button primary" type="submit">Salvar</button></div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Equipamentos cadastrados</h2></div>
+    <form method="get" class="filter-bar">
+        <input name="q" value="{{ pesquisa }}" placeholder="Pesquisar por nome ou patrimônio">
+        <select name="status">
+            <option value="">Todos os status</option>
+            {% for status in ['Disponível', 'Emprestado', 'Manutenção'] %}
+            <option value="{{ status }}" {% if filtro_status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+        </select>
+        <button class="button secondary" type="submit">Pesquisar</button>
+    </form>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Patrimônio</th><th>Nome/modelo</th><th>Categoria</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for equipamento in equipamentos %}
+            <tr>
+                <td><strong>{{ equipamento.patrimonio }}</strong></td><td>{{ equipamento.nome }}</td><td>{{ equipamento.categoria }}</td>
+                <td><span class="badge status-{{ equipamento.status|lower|replace('í','i')|replace('ã','a')|replace('ú','u')|replace('é','e') }}">{{ equipamento.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">Nenhum equipamento encontrado.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

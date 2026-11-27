@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — EquipTrack{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Visão geral</p>
+        <h1>Dashboard</h1>
+    </div>
+    <a class="button primary" href="{{ url_for('novo_emprestimo') }}">+ Novo empréstimo</a>
+</header>
+
+<section class="metrics">
+    <article><span>Total de ativos</span><strong>{{ total }}</strong></article>
+    <article class="metric-green"><span>Disponíveis</span><strong>{{ disponiveis }}</strong></article>
+    <article class="metric-blue"><span>Emprestados</span><strong>{{ emprestados }}</strong></article>
+    <article class="metric-red"><span>Em atraso</span><strong>{{ atrasados }}</strong></article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Empréstimos ativos</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Patrimônio</th><th>Equipamento</th><th>Solicitante</th><th>Devolução prevista</th><th>Ação</th></tr>
+            </thead>
+            <tbody>
+            {% for emprestimo in emprestimos %}
+            {% set atrasado = emprestimo.data_prevista < hoje %}
+            <tr class="{% if atrasado %}row-overdue{% endif %}">
+                <td><strong>{{ emprestimo.patrimonio }}</strong></td>
+                <td>{{ emprestimo.equipamento }}</td>
+                <td>{{ emprestimo.solicitante }}</td>
+                <td>
+                    {{ emprestimo.data_prevista.split('-')|reverse|join('/') }}
+                    {% if atrasado %}<span class="badge overdue">Atrasado</span>{% endif %}
+                </td>
+                <td>
+                    <form method="post" action="{{ url_for('devolver', emprestimo_id=emprestimo.id) }}" class="inline-form">
+                        <input name="observacao" type="text" placeholder="Observação" aria-label="Observação da devolução">
+                        <button class="button secondary" type="submit">Registrar devolução</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty">Nenhum empréstimo ativo.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

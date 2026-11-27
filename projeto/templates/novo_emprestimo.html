@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Novo empréstimo — EquipTrack{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Movimentação</p><h1>Novo empréstimo</h1></div></header>
+<section class="panel form-panel">
+    <form method="post">
+        <div class="field">
+            <label for="equipamento_id">Equipamento disponível</label>
+            <select id="equipamento_id" name="equipamento_id" required>
+                <option value="">Selecione um equipamento</option>
+                {% for equipamento in disponiveis %}
+                <option value="{{ equipamento.id }}">{{ equipamento.patrimonio }} — {{ equipamento.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="solicitante_id">Solicitante</label>
+            <select id="solicitante_id" name="solicitante_id" required>
+                <option value="">Selecione um solicitante</option>
+                {% for solicitante in solicitantes %}
+                <option value="{{ solicitante.id }}">{{ solicitante.nome }} — {{ solicitante.matricula }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="data_prevista">Data prevista para devolução</label>
+            <input id="data_prevista" name="data_prevista" type="date" min="{{ minimo }}" required>
+        </div>
+        <div class="form-buttons">
+            <a class="button ghost" href="{{ url_for('dashboard') }}">Cancelar</a>
+            <button class="button primary" type="submit">Confirmar empréstimo</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
